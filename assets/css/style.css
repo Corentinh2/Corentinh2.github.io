@@ -1136,7 +1136,9 @@ body { transition: background-color .4s, color .4s; }
 .road { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .5) 0 40px, transparent 40px 90px) 0 74px / 100% 4px no-repeat, #16181f; }
 .car-wrap { position: absolute; bottom: 18px; left: var(--carx, 10%); width: min(420px, 60vw); transition: left .2s linear; }
 .day-car { display: block; width: 100%; height: auto; }
-.road .beam { position: absolute; left: 97%; bottom: 14%; width: 75%; height: 40%; background: linear-gradient(90deg, rgba(255, 245, 200, .6), transparent); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); opacity: var(--night); filter: blur(3px); }
+.headlight { position: absolute; left: 96%; bottom: 17%; width: 80%; height: 30%; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 248, 210, .75), rgba(255, 248, 210, .25) 55%, transparent);
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%); opacity: var(--night); filter: blur(2px); } /* faisceau des phares, centré sur le phare */
 .clock { position: absolute; right: 24px; bottom: 140px; padding: 10px 16px; border-radius: 14px; background: rgba(0, 0, 0, .45); backdrop-filter: blur(6px); color: #fff; text-align: right; }
 .clock-time { display: block; font: 800 2.4rem var(--font-display); line-height: 1; font-variant-numeric: tabular-nums; }
 .clock-day { opacity: .8; }

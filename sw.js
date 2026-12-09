@@ -1,6 +1,6 @@
 /* Service worker : permet de consulter le site hors connexion.
    Fichier généré par _build/build.mjs — ne pas modifier directement. */
-const VERSION = "883bbfd68f";
+const VERSION = "251026448d";
 const CACHE = `lemans-${VERSION}`;
 const PRECACHE = [
   "/",

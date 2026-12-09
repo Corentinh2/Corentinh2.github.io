@@ -1374,7 +1374,7 @@ ${nav(c)}
 
 <main id="contenu" class="day-page">
   <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="moon"></div><div class="horizon"></div>
-    <div class="road"><div class="car-wrap"><canvas class="day-car" width="840" height="260"></canvas><div class="beam"></div></div></div>
+    <div class="road"><div class="car-wrap"><canvas class="day-car" width="840" height="260"></canvas><div class="headlight"></div></div></div>
     <div class="clock"><span class="clock-time">16:00</span><small class="clock-day"></small></div>
   </div>
   <header class="day-intro">
