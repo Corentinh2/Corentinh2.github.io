@@ -1,25 +1,35 @@
 // Générateur du site : node _build/build.mjs
 // Produit les pages françaises à la racine et les pages anglaises dans /en/,
 // ainsi que sitemap.xml, robots.txt et le service worker (sw.js).
-import { writeFileSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { teams, archivesExtra, board, SITE_URL, RACE_2027, GOATCOUNTER, historyImages, crewImages, driverImages, classImages, results } from "./data.mjs";
+import { teams, archivesExtra, board, SITE_URL, RACE_2027, GOATCOUNTER, historyImages, crewImages, driverImages, classImages, results, teamMake } from "./data.mjs";
+import { winners } from "./history.mjs";
+import frS from "./i18n/fr-stats.mjs";
+import enS from "./i18n/en-stats.mjs";
 import frBase from "./i18n/fr.mjs";
 import enBase from "./i18n/en.mjs";
 import frX from "./i18n/fr-extra.mjs";
 import enX from "./i18n/en-extra.mjs";
-const fr = { ...frBase, x: frX };
-const en = { ...enBase, x: enX };
+const fr = { ...frBase, x: frX, z: frS };
+const en = { ...enBase, x: enX, z: enS };
 const credits = JSON.parse(readFileSync(new URL("./credits.json", import.meta.url), "utf8"));
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const written = [];
+// Images adaptées à l'écran : si une version 800 px existe, le navigateur la choisit sur petit écran.
+// Les images d'en-tête (fetchpriority="high") occupent toute la largeur, les autres environ la moitié.
+const responsive = html => html.replace(/<img src="([^"]*?)assets\/img\/([\w-]+)\.webp"([^>]*)>/g, (all, pre, name, rest) => {
+  if (rest.includes("srcset") || !existsSync(join(ROOT, "assets/img", `${name}-800.webp`))) return all;
+  const sizes = rest.includes('fetchpriority="high"') ? "100vw" : "(max-width: 900px) 100vw, 50vw";
+  return `<img src="${pre}assets/img/${name}.webp" srcset="${pre}assets/img/${name}-800.webp 800w, ${pre}assets/img/${name}.webp 1600w" sizes="${sizes}"${rest}>`;
+});
 const write = (rel, html) => {
   const full = join(ROOT, rel);
   mkdirSync(dirname(full), { recursive: true });
-  writeFileSync(full, html.replace(/\n\s*\n\s*\n/g, "\n\n"));
+  writeFileSync(full, responsive(html).replace(/\n\s*\n\s*\n/g, "\n\n"));
   written.push(rel.replace(/\\/g, "/"));
 };
 const gridTeams = teams.filter(t => t.grid);
@@ -48,9 +58,9 @@ const FONT_ONLOAD = "this.onload=null;this.rel='stylesheet'";
 const sha = t => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' ${sha(THEME_JS)} 'unsafe-hashes' ${sha(FONT_ONLOAD)}${GOATCOUNTER ? " https://gc.zgo.at" : ""}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  `script-src 'self' ${sha(THEME_JS)}${GOATCOUNTER ? " https://gc.zgo.at" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   `img-src 'self' data: blob:${GOATCOUNTER ? " https://*.goatcounter.com" : ""}`,
   `connect-src 'self'${GOATCOUNTER ? " https://*.goatcounter.com" : ""}`,
   "frame-src https://www.youtube-nocookie.com",
@@ -88,11 +98,8 @@ function head(c, { title, desc, accent = "#ffd400", scripts = [], hero = null })
   <link rel="icon" href="${FAVICON}">
   <link rel="apple-touch-icon" href="${A}assets/img/icon-192.png">
   <link rel="manifest" href="${A}manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="${FONTS}" onload="${FONT_ONLOAD}">
-  <noscript><link rel="stylesheet" href="${FONTS}"></noscript>
 ${hero ? `  <link rel="preload" as="image" href="${A}assets/img/${hero}.webp" fetchpriority="high">` : ""}
+  <link rel="preload" as="font" type="font/woff2" href="${A}assets/fonts/barlow-condensed-800.woff2" crossorigin>
   <link rel="stylesheet" href="${A}assets/css/style.css">
   <script>${THEME_JS}</script>
   <script src="${A}assets/js/main.js" defer></script>
@@ -112,7 +119,7 @@ function nav(c) {
   const cur = f => (f === file ? ' aria-current="page"' : "");
   const links = teams.map(t => `          <a href="${B}${t.file}" style="--c: ${t.color}"${cur(t.file)}><i class="dot"></i><span>${t.name}<small>${T.teams[t.slug] && t.car}${t.archive ? " · " + T.ui.archive : !t.grid ? " · " + T.ui.absent26 : ""}</small></span></a>`).join("\n");
   const X = T.x.nav;
-  const more = [["Resultats.html", X.results], ["Histoire.html", T.ui.history], ["Pilotes.html", T.ui.drivers], ["Venir.html", X.visit], ["Comparateur.html", T.ui.compare], ["Strategie.html", X.strategy], ["Quiz.html", T.ui.quiz], ["Jeu.html", X.game], ["Lexique.html", X.glossary], ["FondsEcran.html", X.wallpapers], ["Archives.html", T.ui.archives], ["Credits.html", X.credits]];
+  const more = [["Statistiques.html", T.z.nav.stats], ["Course24h.html", T.z.nav.day], ["Resultats.html", X.results], ["Histoire.html", T.ui.history], ["Pilotes.html", T.ui.drivers], ["Venir.html", X.visit], ["Comparateur.html", T.ui.compare], ["Strategie.html", X.strategy], ["Quiz.html", T.ui.quiz], ["Jeu.html", X.game], ["Lexique.html", X.glossary], ["FondsEcran.html", X.wallpapers], ["Archives.html", T.ui.archives], ["Credits.html", X.credits]];
   const special = ["404.html", "offline.html"].includes(file);
   const otherHref = special ? "/en/" : isEn ? "../" + file : "en/" + file;
   return `
@@ -177,6 +184,8 @@ function footer(c) {
         <li><a href="${B}Lexique.html">${T.x.nav.glossary}</a></li>
         <li><a href="${B}FondsEcran.html">${T.x.nav.wallpapers}</a></li>
         <li><a href="${B}Archives.html">${T.ui.archives}</a></li>
+        <li><a href="${B}Statistiques.html">${T.z.nav.stats}</a></li>
+        <li><a href="${B}Course24h.html">${T.z.nav.day}</a></li>
         <li><a href="${B}Credits.html">${T.x.nav.credits}</a></li>
       </ul>
     </div>
@@ -379,7 +388,7 @@ ${P.news.map(([i, h, p]) => `        <article><span class="ico">${i}</span><h3>$
         <h2>${P.exploreTitle}</h2>
       </div>
       <div class="explore" data-stagger>
-${[...P.explore, ...T.x.explore].map(([f, i, h, p]) => `        <a href="${f}"><span class="ico">${i}</span><h3>${h}</h3><p>${p}</p><span class="go">→</span></a>`).join("\n")}
+${[...T.z.explore, ...P.explore, ...T.x.explore].map(([f, i, h, p]) => `        <a href="${f}"><span class="ico">${i}</span><h3>${h}</h3><p>${p}</p><span class="go">→</span></a>`).join("\n")}
       </div>
     </div>
   </section>
@@ -430,7 +439,7 @@ ${t.gallery.map(g => `        <button aria-label="${T.ui.enlarge}"><img src="${c
       </div>
     </div>
   </section>
-  <dialog class="lightbox"><button aria-label="${T.ui.close}">✕</button><img src="" alt=""></dialog>`
+  <dialog class="lightbox"><button class="lb-close" aria-label="${T.ui.close}">✕</button><button class="lb-prev" aria-label="←">‹</button><img src="" alt=""><button class="lb-next" aria-label="→">›</button><span class="lb-count"></span></dialog>`
     : `<section style="padding-top: 0;">
     <div class="container"><div class="notice" data-reveal><span>📷</span><p style="margin: 0;">${T.ui.photosTodo(t.car)}</p></div></div>
   </section>`;
@@ -478,11 +487,13 @@ ${TT.story.map(p => `          <p>${p}</p>`).join("\n")}
       <div data-reveal="right">
         <span class="eyebrow">${T.ui.results}</span>
         <ul class="results" style="margin-top: 18px;" data-stagger>
-${TT.results.map(r => `          <li${r.win ? ' class="win"' : ""}><span class="yr">${r.y}</span><span class="pos">${r.pos}</span><p>${r.text}</p></li>`).join("\n")}
+${[...(T.z.teamResults[t.slug] || []), ...TT.results].sort((a, b) => a.y - b.y).map(r => `          <li${r.win ? ' class="win"' : ""}><span class="yr">${r.y}</span><span class="pos">${r.pos}</span><p>${r.text}</p></li>`).join("\n")}
         </ul>
       </div>
     </div>
   </section>
+
+  ${teamHistory(c, t)}
 
   ${gallery}
 
@@ -542,6 +553,7 @@ ${pageHero(c, P)}
 ${data.corners.map(k => `          <g class="corner" data-id="${k.id}" tabindex="0" role="button" aria-label="${esc(P.corners.find(x => x[0] === k.id)[1])}"><circle cx="${k.x}" cy="${k.y}" r="9"/><text x="${k.lx}" y="${k.ly}">${P.corners.find(x => x[0] === k.id)[1]}</text></g>`).join("\n")}
           <g class="car" filter="url(#glow)"><circle r="9"/></g>
         </svg>
+        <div class="speed-profile" aria-hidden="true"><svg viewBox="0 0 600 120" preserveAspectRatio="none"><path class="sp-area"/><path class="sp-line"/><line class="sp-cursor" x1="0" x2="0" y1="0" y2="120"/></svg><div class="sp-axis"><span>0 km</span><span>3,4</span><span>6,8</span><span>10,2</span><span>13,6 km</span></div></div>
         <div class="track-controls">
           <button class="btn play" data-play="${P.play}" data-pause="${P.pause}">▶ ${P.play}</button>
           <label>${P.speed}
@@ -885,7 +897,7 @@ ${order.map(k => `          <div class="step s${k + 1}" style="--c: ${pod[k][1]}
         <div class="class-winners">
 ${R.classes.map(([cl, col, team, car]) => `          <article style="--c: ${col}"><span class="cl">${cl}</span><b>${team}</b><span>${num(c, car)}</span></article>`).join("\n")}
         </div>
-        <p class="notice" style="margin-top: 24px;"><span>ℹ️</span> ${P.notes[y]}</p>
+        <p class="notice" style="margin-top: 24px;"><span>ℹ️</span> ${P.notes[y] || T.z.results.notes[y]}</p>
       </div>`;
   }).join("\n")}
     </div>
@@ -1080,6 +1092,189 @@ ${pageHero(c, P)}
 ${footer(c)}`);
 }
 
+/* ============================================================
+   Statistiques, historique des écuries, 24 heures en une page
+   Les graphiques sont dessinés en SVG au moment de la génération ;
+   assets/js/stats.js ajoute les infobulles et les filtres.
+   ============================================================ */
+const FIRST = 1923, LAST = 2026;
+const TOP8 = ["Porsche", "Audi", "Ferrari", "Jaguar", "Bentley", "Toyota", "Ford", "Alfa Romeo"]; // ordre fixe des couleurs
+const nfmt = (T, v, d = 0) => Number(v).toLocaleString(T.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+const natOf = cc => (cc === "BRD" ? "DEU" : cc);
+
+function teamHistory(c, t) {
+  const T = c.T, H = T.z.history;
+  const make = teamMake[t.slug];
+  const wins = winners.filter(w => w.make === make || w[1] === make);
+  const W = 1000, padL = 20, padR = 20, x = y => padL + (y - FIRST) / (LAST - FIRST) * (W - padL - padR);
+  const ticks = winners.map(w => `<circle class="th-ed" cx="${x(w[0]).toFixed(1)}" cy="60" r="2.5"/>`).join("");
+  const dots = wins.map(w => `<g class="th-win" tabindex="0"><circle cx="${x(w[0]).toFixed(1)}" cy="60" r="8"/><title>${w[0]} · ${esc(w[2])}</title></g>`).join("");
+  const decades = [];
+  for (let d = 1930; d <= 2020; d += 10) decades.push(`<text x="${x(d).toFixed(1)}" y="100">${d}</text>`);
+  return `<section style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">1923 → 2026</span><h2>${H.title}</h2><p class="lead">${H.lead(wins.length, t.name)}</p></div>
+      <div class="team-history" data-reveal style="--c: ${t.color}">
+        <svg viewBox="0 0 ${W} 110" role="img" aria-label="${esc(H.title)}"><line class="th-base" x1="${padL}" x2="${W - padR}" y1="60" y2="60"/>${ticks}${dots}${decades.join("")}</svg>
+        <p class="th-years"><b>${H.wins} :</b> ${wins.length ? wins.map(w => `<span title="${esc(w[2])}">${w[0]}</span>`).join(" ") : H.none}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function buildStats(T) {
+  const c = ctx(T, "Statistiques.html");
+  const P = T.z.stats;
+  const years = winners.map(w => w[0]);
+  const makes = [...new Set(winners.map(w => w[1]))];
+  const drivers = new Set(winners.flatMap(w => w[6].map(d => d[0])));
+  const best = winners.reduce((a, w) => (w[4] > a[4] ? w : a));
+  const kpi = { editions: winners.length, makes: makes.length, drivers: drivers.size, record: Math.round(best[4]) };
+
+  /* --- 1. Victoires cumulées (courbes en escalier) --- */
+  const W = 1000, H = 400, pl = 44, pr = 120, pt = 16, pb = 34;
+  const X = y => pl + (y - FIRST) / (LAST - FIRST) * (W - pl - pr);
+  const Y = v => pt + (1 - v / 20) * (H - pt - pb);
+  const cum = {};
+  TOP8.forEach(m => { let n = 0; cum[m] = years.map(y => (n += winners.find(w => w[0] === y)[1] === m ? 1 : 0)); });
+  const grid = [0, 5, 10, 15, 20].map(v => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+  const xt = [];
+  for (let d = 1930; d <= 2020; d += 10) xt.push(`<text class="ax" x="${X(d)}" y="${H - 10}" text-anchor="middle">${d}</text>`);
+  const lines = TOP8.map((m, i) => {
+    let d = `M${X(FIRST).toFixed(1)} ${Y(0).toFixed(1)}`;
+    years.forEach((y, k) => { d += ` H${X(y).toFixed(1)} V${Y(cum[m][k]).toFixed(1)}`; });
+    d += ` H${X(LAST).toFixed(1)}`;
+    const end = cum[m][cum[m].length - 1];
+    const label = i < 4 ? `<text class="dl" x="${X(LAST) + 8}" y="${Y(end) + 4 + (m === "Ferrari" ? 6 : m === "Audi" ? -4 : 0)}">${m} ${end}</text>` : "";
+    return `<g class="series" data-make="${m}" style="--c: var(--s${i + 1})"><path class="ln" pathLength="1" d="${d}"/>${label}</g>`;
+  }).join("");
+  const legend = TOP8.map((m, i) => `<button class="lg" data-make="${m}" aria-pressed="true" style="--c: var(--s${i + 1})"><i></i>${m}</button>`).join("");
+  const raceData = { years, cum };
+
+  /* --- 2. Distance / vitesse du vainqueur (barres) --- */
+  const W2 = 1000, H2 = 340, pl2 = 54, pr2 = 16, pt2 = 30, pb2 = 34;
+  const X2 = y => pl2 + (y - FIRST) / (LAST - FIRST + 1) * (W2 - pl2 - pr2);
+  const bw = (W2 - pl2 - pr2) / (LAST - FIRST + 1) - 2;
+  const scales = { km: 6000, kmh: 250 };
+  const bars = key => winners.map(w => {
+    const v = key === "km" ? w[4] : w[5];
+    const h = v / scales[key] * (H2 - pt2 - pb2);
+    return `<rect class="vbar" x="${X2(w[0]).toFixed(1)}" y="${(H2 - pb2 - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" data-i="${winners.indexOf(w)}"/>`;
+  }).join("");
+  const yticks = key => [0, .25, .5, .75, 1].map(f => { const yy = H2 - pb2 - f * (H2 - pt2 - pb2); return `<line class="gl" x1="${pl2}" x2="${W2 - pr2}" y1="${yy}" y2="${yy}"/><text class="ax" x="${pl2 - 8}" y="${yy + 4}" text-anchor="end">${nfmt(T, scales[key] * f)}</text>`; }).join("");
+  const xt2 = [];
+  for (let d = 1930; d <= 2020; d += 10) xt2.push(`<text class="ax" x="${X2(d) + bw / 2}" y="${H2 - 10}" text-anchor="middle">${d}</text>`);
+  const notes = P.notes.map(([y, txt]) => { const xx = X2(y) + bw / 2; return `<g class="note"><line x1="${xx}" x2="${xx}" y1="${pt2 - 6}" y2="${H2 - pb2}"/><text x="${y > 2015 ? xx - 4 : xx + 4}" y="${pt2 - 10}"${y > 2015 ? ' text-anchor="end"' : ""}>${txt}</text></g>`; }).join("");
+  const distData = winners.map(w => [w[0], w[1], w[2], w[3], w[4], w[5]]);
+
+  /* --- 3. Carte de chaleur constructeurs × décennies --- */
+  const decs = []; for (let d = 1920; d <= 2020; d += 10) decs.push(d);
+  const counts = {};
+  winners.forEach(w => { const k = w[1]; counts[k] = counts[k] || {}; const d = Math.floor(w[0] / 10) * 10; counts[k][d] = (counts[k][d] || 0) + 1; });
+  const heatMakes = Object.keys(counts).filter(m => Object.values(counts[m]).reduce((a, b) => a + b, 0) >= 2)
+    .sort((a, b) => winners.find(w => w[1] === a)[0] - winners.find(w => w[1] === b)[0]);
+  const maxCell = Math.max(...heatMakes.flatMap(m => Object.values(counts[m])));
+  const heat = `<table class="heat"><thead><tr><th></th>${decs.map(d => `<th>${d}s</th>`).join("")}</tr></thead><tbody>${heatMakes.map(m =>
+    `<tr><th>${m}</th>${decs.map(d => { const n = (counts[m] || {})[d] || 0; return `<td style="--a: ${n ? (0.18 + 0.82 * n / maxCell).toFixed(2) : 0}" ${n ? `title="${m} · ${d}s : ${n}"` : ""}>${n || ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+
+  /* --- 4. Nationalités --- */
+  const nat = {};
+  winners.forEach(w => w[6].forEach(d => { const cc = natOf(d[1]); nat[cc] = (nat[cc] || 0) + 1; }));
+  const natList = Object.entries(nat).sort((a, b) => b[1] - a[1]);
+  const maxNat = natList[0][1];
+  const natBars = natList.map(([cc, n], i) => `<div class="nb" style="--w: ${(n / maxNat * 100).toFixed(1)}%; --i: ${i}" title="${T.z.countries[cc] || cc} : ${n}"><span class="nn"><i class="cc">${cc}</i> ${T.z.countries[cc] || cc}</span><span class="nbar"><i></i></span><b>${n}</b></div>`).join("");
+
+  const table = (head, rows) => `<details class="data-table"><summary>${T.lang === "fr" ? "Voir les données" : "View the data"}</summary><div class="table-wrap"><table class="cmp-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  const isFr = T.lang === "fr";
+
+  write(`${c.isEn ? "en/" : ""}Statistiques.html`, `${head(c, { title: P.title, desc: P.desc, scripts: ["stats"] })}
+${nav(c)}
+
+<main id="contenu">
+${pageHero(c, P, { img: "histo-porsche917", opacity: "opacity:.4" })}
+
+  <section style="padding-top: 20px;">
+    <div class="container">
+      <div class="stats" data-stagger>
+${P.kpis.map(([k, l]) => `        <div class="stat"><strong data-count="${kpi[k]}">${nfmt(T, kpi[k])}</strong><span>${l}</span></div>`).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">📈</span><h2>${P.racesTitle}</h2><p class="lead">${P.racesLead}</p></div>
+      <div class="chart" id="race" data-reveal>
+        <div class="legend">${legend}</div>
+        <div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.racesTitle)}">${grid}${xt.join("")}${lines}<line class="xh" y1="${pt}" y2="${H - pb}"/><rect class="hit" x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}" data-x0="${pl}" data-x1="${W - pr}"/></svg><div class="tip" hidden></div></div>
+        ${table([isFr ? "Constructeur" : "Manufacturer", isFr ? "Victoires" : "Wins", isFr ? "Première" : "First", isFr ? "Dernière" : "Last"], TOP8.map(m => { const ws = winners.filter(w => w[1] === m); return [m, ws.length, ws[0][0], ws[ws.length - 1][0]]; }))}
+      </div>
+      <script type="application/json" id="race-data">${json(raceData)}</script>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">🏁</span><h2>${P.distTitle}</h2><p class="lead">${P.distLead}</p></div>
+      <div class="chart" id="dist" data-reveal>
+        <div class="legend switch" role="group"><button class="lg on" data-mode="km" aria-pressed="true">${P.distBtn}</button><button class="lg" data-mode="kmh" aria-pressed="false">${P.speedBtn}</button></div>
+        <div class="plot"><svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="${esc(P.distTitle)}">
+          <g class="mode" data-mode="km">${yticks("km")}<g class="bars">${bars("km")}</g></g>
+          <g class="mode" data-mode="kmh" hidden>${yticks("kmh")}<g class="bars">${bars("kmh")}</g></g>
+          ${xt2.join("")}${notes}
+        </svg><div class="tip" hidden></div></div>
+        <p class="muted small">${P.gaps}</p>
+        ${table([isFr ? "Année" : "Year", isFr ? "Constructeur" : "Manufacturer", isFr ? "Voiture" : "Car", isFr ? "Tours" : "Laps", "km", "km/h"], winners.map(w => [w[0], w[1], esc(w[2]), w[3], nfmt(T, w[4], 1), nfmt(T, w[5], 1)]))}
+      </div>
+      <script type="application/json" id="dist-data">${json({ rows: distData, t: { laps: P.tipLaps, km: P.unitKm, kmh: P.unitKmh } })}</script>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">🗓️</span><h2>${P.heatTitle}</h2><p class="lead">${P.heatLead}</p></div>
+      <div class="chart table-wrap" data-reveal>${heat}</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">🌍</span><h2>${P.natTitle}</h2><p class="lead">${P.natLead}</p></div>
+      <div class="chart nat" data-reveal>${natBars}</div>
+      <p class="muted small" style="margin-top: 30px;">${P.method}</p>
+    </div>
+  </section>
+</main>
+${footer(c)}`);
+}
+
+function buildDay(T) {
+  const c = ctx(T, "Course24h.html");
+  const P = T.z.day;
+  write(`${c.isEn ? "en/" : ""}Course24h.html`, `${head(c, { title: P.title, desc: P.desc, scripts: ["cars", "day"] })}
+${nav(c)}
+
+<main id="contenu" class="day-page">
+  <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="moon"></div><div class="horizon"></div>
+    <div class="road"><canvas class="day-car" width="840" height="260"></canvas><div class="beam"></div></div>
+    <div class="clock"><span class="clock-time">16:00</span><small class="clock-day"></small></div>
+  </div>
+  <header class="day-intro">
+    <div class="container">
+      <span class="eyebrow">${P.eyebrow}</span>
+      <h1>${lines(P.h1)}</h1>
+      <p class="lead">${P.lead}</p>
+      <p class="scroll-hint">↓ ${P.scroll}</p>
+    </div>
+  </header>
+  <ol class="day-steps">
+${P.steps.map(([h, t, p], i) => `    <li class="day-step" data-time="${h}" data-i="${i}"><div class="container"><div class="day-card" data-reveal><span class="day-h">${h}</span><h2>${t}</h2><p>${p}</p></div></div></li>`).join("\n")}
+  </ol>
+  <section class="day-end"><div class="container" style="text-align: center;"><a class="btn" href="Resultats.html">${P.end} <span class="arrow">→</span></a></div></section>
+</main>
+${footer(c)}`);
+}
+
 function buildCredits(T) {
   const c = ctx(T, "Credits.html");
   const P = T.x.credits;
@@ -1113,6 +1308,8 @@ for (const T of [fr, en]) {
   buildStrategy(T);
   buildWallpapers(T);
   buildCredits(T);
+  buildStats(T);
+  buildDay(T);
   buildIndex(T);
   teams.forEach((t, i) => buildTeam(T, t, i));
   buildCircuit(T);
@@ -1150,7 +1347,7 @@ ${pagesFr.map(f => {
 writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 /* ---------------- Service worker (hors connexion) ---------------- */
-const assetFiles = ["assets/css", "assets/js", "assets/img"].flatMap(d => readdirSync(join(ROOT, d)).map(f => `${d}/${f}`));
+const assetFiles = ["assets/css", "assets/js", "assets/img", "assets/fonts"].flatMap(d => readdirSync(join(ROOT, d)).map(f => `${d}/${f}`));
 // Pages, CSS, JS et petites images sont mis en cache dès la première visite ;
 // les photos sont mises en cache au fur et à mesure qu'elles sont affichées.
 const light = assetFiles.filter(f => !f.startsWith("assets/img/") || /icon-|silhouette|toyota-3|centenaire/.test(f));

@@ -121,14 +121,34 @@
   const lightbox = $(".lightbox");
   if (lightbox) {
     const img = $("img", lightbox);
-    $$(".gallery button").forEach(btn => btn.addEventListener("click", () => {
-      const src = $("img", btn);
-      img.src = src.currentSrc || src.src;
-      img.alt = src.alt;
-      lightbox.showModal();
-    }));
-    $("button", lightbox).addEventListener("click", () => lightbox.close());
+    const thumbs = $$(".gallery button img");
+    const count = $(".lb-count", lightbox);
+    let cur = 0;
+    // Affiche la photo n° i en grand (toujours la version haute définition)
+    const open = i => {
+      cur = (i + thumbs.length) % thumbs.length;
+      img.src = thumbs[cur].getAttribute("src");
+      img.alt = thumbs[cur].alt;
+      if (count) count.textContent = `${cur + 1} / ${thumbs.length}`;
+    };
+    $$(".gallery button").forEach((btn, i) => btn.addEventListener("click", () => { open(i); lightbox.showModal(); }));
+    $(".lb-close", lightbox).addEventListener("click", () => lightbox.close());
+    $(".lb-prev", lightbox)?.addEventListener("click", () => open(cur - 1));
+    $(".lb-next", lightbox)?.addEventListener("click", () => open(cur + 1));
     lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") open(cur - 1);
+      if (e.key === "ArrowRight") open(cur + 1);
+    });
+    // Balayage au doigt sur téléphone
+    let x0 = null;
+    lightbox.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
   }
 
   /* ---------- Adresse mail reconstituée (évite les robots de spam) ---------- */

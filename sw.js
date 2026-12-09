@@ -1,6 +1,6 @@
 /* Service worker : permet de consulter le site hors connexion.
    Fichier généré par _build/build.mjs — ne pas modifier directement. */
-const VERSION = "05db6097b5";
+const VERSION = "28c3a48e80";
 const CACHE = `lemans-${VERSION}`;
 const PRECACHE = [
   "/",
@@ -12,6 +12,8 @@ const PRECACHE = [
   "/Strategie.html",
   "/FondsEcran.html",
   "/Credits.html",
+  "/Statistiques.html",
+  "/Course24h.html",
   "/index.html",
   "/Toyota.html",
   "/Ferrari.html",
@@ -38,6 +40,8 @@ const PRECACHE = [
   "/en/Strategie.html",
   "/en/FondsEcran.html",
   "/en/Credits.html",
+  "/en/Statistiques.html",
+  "/en/Course24h.html",
   "/en/index.html",
   "/en/Toyota.html",
   "/en/Ferrari.html",
@@ -63,19 +67,33 @@ const PRECACHE = [
   "/assets/js/cars.js",
   "/assets/js/circuit.js",
   "/assets/js/compare.js",
+  "/assets/js/day.js",
   "/assets/js/engine.js",
   "/assets/js/game.js",
   "/assets/js/main.js",
   "/assets/js/quiz.js",
+  "/assets/js/stats.js",
   "/assets/js/strategy.js",
   "/assets/js/tools.js",
   "/assets/js/wallpaper.js",
+  "/assets/img/centenaire-800.webp",
   "/assets/img/centenaire.webp",
   "/assets/img/icon-192.png",
   "/assets/img/icon-512.png",
   "/assets/img/icon-maskable-512.png",
   "/assets/img/silhouette.svg",
-  "/assets/img/toyota-3.webp"
+  "/assets/img/toyota-3.webp",
+  "/assets/fonts/barlow-condensed-600-ext.woff2",
+  "/assets/fonts/barlow-condensed-600.woff2",
+  "/assets/fonts/barlow-condensed-700-ext.woff2",
+  "/assets/fonts/barlow-condensed-700.woff2",
+  "/assets/fonts/barlow-condensed-800-ext.woff2",
+  "/assets/fonts/barlow-condensed-800.woff2",
+  "/assets/fonts/barlow-condensed-800i-ext.woff2",
+  "/assets/fonts/barlow-condensed-800i.woff2",
+  "/assets/fonts/inter-400-800-ext.woff2",
+  "/assets/fonts/inter-400-800.woff2",
+  "/assets/fonts/LICENCE.txt"
 ];
 
 self.addEventListener("install", event => {

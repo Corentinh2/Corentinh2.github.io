@@ -49,6 +49,15 @@
   for (let i = 1; i <= N; i++) cum[i] = cum[i - 1] + seg / (speed[(i - 1) % N] / 3.6);
   const LAP_T = cum[N];
 
+  // Profil de vitesse sous la carte : vitesse (km/h) en fonction de la distance parcourue
+  const spLine = document.querySelector(".sp-line"), spArea = document.querySelector(".sp-area");
+  const spCursor = document.querySelector(".sp-cursor");
+  if (spLine) {
+    const d = speed.map((v, i) => `${i ? "L" : "M"}${(i / N * 600).toFixed(1)} ${(115 - v / VMAX * 105).toFixed(1)}`).join(" ");
+    spLine.setAttribute("d", d);
+    spArea.setAttribute("d", `${d} L600 120 L0 120 Z`);
+  }
+
   // Section en cours = dernier repère franchi
   const sorted = [...corners].sort((a, b) => a.i - b.i);
   const sectionAt = i => { let s = sorted[sorted.length - 1]; sorted.forEach(c => { if (c.i <= i) s = c; }); return s; };
@@ -69,6 +78,7 @@
     trace.style.strokeDashoffset = total - len;
     hudTime.textContent = fmt(tt);
     hudSpeed.textContent = Math.round(speed[i % N]);
+    if (spCursor) { const sx = ((i + f) / N * 600).toFixed(1); spCursor.setAttribute("x1", sx); spCursor.setAttribute("x2", sx); }
     setActive(sectionAt(i).id);
   }
 

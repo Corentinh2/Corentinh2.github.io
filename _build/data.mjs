@@ -84,3 +84,12 @@ export const results = {
   2023: { overall: [["Ferrari", "#ff3b1f", "499P n°51", "Pier Guidi · Calado · Giovinazzi"], ["Toyota", "#ff2b3d", "GR010 Hybrid n°8", "Buemi · Hartley · Hirakawa"], ["Cadillac", "#e6b84a", "V-Series.R n°2", "Bamber · Lynn · Westbrook"]],
           classes: [["LMP2", "#3d8bff", "Inter Europol Competition", "Oreca 07 n°34 · Śmiechowski · Costa · Scherer"], ["GTE Am", "#2fd3a0", "Corvette Racing", "Corvette C8.R n°33 · Keating · Varrone · Catsburg"]] },
 };
+
+// Résultats 2021 et 2022 (vérifiés sur Wikipedia, classements officiels)
+results[2022] = { overall: [["Toyota", "#ff2b3d", "GR010 Hybrid n°8", "Buemi · Hartley · Hirakawa"], ["Toyota", "#ff2b3d", "GR010 Hybrid n°7", "Conway · Kobayashi · López"], ["Glickenhaus", "#34c1f0", "SCG 007 LMH n°709", "Briscoe · Westbrook · Mailleux"], ["Glickenhaus", "#34c1f0", "SCG 007 LMH n°708", "Pla · Dumas · Derani"], ["Jota (LMP2)", "#3d8bff", "Oreca 07 n°38", "González · da Costa · Stevens"]],
+  classes: [["LMP2", "#3d8bff", "Jota", "Oreca 07 n°38 · González · da Costa · Stevens"], ["GTE Pro", "#ff9f1a", "Porsche GT Team", "Porsche 911 RSR-19 n°91 · Bruni · Lietz · Makowiecki"], ["GTE Am", "#2fd3a0", "TF Sport", "Aston Martin Vantage AMR n°33 · Keating · Chaves · Sørensen"]] };
+results[2021] = { overall: [["Toyota", "#ff2b3d", "GR010 Hybrid n°7", "Conway · Kobayashi · López"], ["Toyota", "#ff2b3d", "GR010 Hybrid n°8", "Buemi · Hartley · Nakajima"], ["Alpine", "#4f8dff", "A480 n°36", "Lapierre · Negrão · Vaxivière"], ["Glickenhaus", "#34c1f0", "SCG 007 LMH n°708", "Derani · Mailleux · Pla"], ["Glickenhaus", "#34c1f0", "SCG 007 LMH n°709", "Briscoe · Dumas · Westbrook"]],
+  classes: [["LMP2", "#3d8bff", "Team WRT", "Oreca 07 n°31 · Frijns · Habsburg · Milesi"], ["GTE Pro", "#ff9f1a", "AF Corse", "Ferrari 488 GTE Evo n°51 · Calado · Ledogar · Pier Guidi"], ["GTE Am", "#2fd3a0", "AF Corse", "Ferrari 488 GTE Evo n°83 · Nielsen · Perrodo · Rovera"]] };
+
+// Constructeur (dans la liste des vainqueurs) correspondant à chaque écurie
+export const teamMake = { toyota: "Toyota", ferrari: "Ferrari", bmw: "BMW", cadillac: "Cadillac", peugeot: "Peugeot", alpine: "Renault-Alpine", aston: "Aston Martin", genesis: "Genesis", porsche: "Porsche", glickenhaus: "Glickenhaus" };

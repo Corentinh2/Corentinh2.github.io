@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BkAzbCKhyBD7TYai0X4QA1uoDU/lQSRa/UGTCp+AnUY=' 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BkAzbCKhyBD7TYai0X4QA1uoDU/lQSRa/UGTCp+AnUY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>24 Hours of Le Mans results 2023 to 2026: podiums and classes</title>
   <meta name="description" content="Hypercar podiums and LMP2, LMGT3 and GTE Am class winners of the 24 Hours of Le Mans from 2023 to 2026.">
@@ -24,11 +24,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffd400%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-weight%3D%22900%22%20font-style%3D%22italic%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22%23000%22%3E24%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-800.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>document.documentElement.className = "js"; try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <script src="../assets/js/main.js" defer></script>
@@ -70,6 +67,8 @@
       <li class="has-mega">
         <button aria-expanded="false">More</button>
         <div class="mega small two">
+          <a href="Statistiques.html"><span>Statistics</span></a>
+          <a href="Course24h.html"><span>24 hours on one page</span></a>
           <a href="Resultats.html" aria-current="page"><span>Results</span></a>
           <a href="Histoire.html"><span>History</span></a>
           <a href="Pilotes.html"><span>Drivers</span></a>
@@ -91,7 +90,7 @@
 
 <main id="contenu">
   <header class="team-hero compact">
-    <div class="bg"><img src="../assets/img/ferrari-25-win.webp" alt="" data-parallax="0.25" fetchpriority="high" style="opacity:.45"></div>
+    <div class="bg"><img src="../assets/img/ferrari-25-win.webp" srcset="../assets/img/ferrari-25-win-800.webp 800w, ../assets/img/ferrari-25-win.webp 1600w" sizes="100vw" alt="" data-parallax="0.25" fetchpriority="high" style="opacity:.45"></div>
     <div class="trails" aria-hidden="true"><i style="top:30%; --c:#ffe9b0; --d:2.20s; --delay:0.0s"></i><i style="top:67%; --c:#ff2a2a; --d:3.95s; --delay:-1.3s"></i><i style="top:44%; --c:#ff2a2a; --d:3.20s; --delay:-2.6s"></i><i style="top:81%; --c:#ffe9b0; --d:2.45s; --delay:-3.9s"></i><i style="top:58%; --c:#ff2a2a; --d:4.20s; --delay:-1.2s"></i><i style="top:35%; --c:#ff2a2a; --d:3.45s; --delay:-2.5s"></i><i style="top:72%; --c:#ffe9b0; --d:2.70s; --delay:-3.8s"></i><i style="top:49%; --c:#ff2a2a; --d:4.45s; --delay:-1.1s"></i><i style="top:86%; --c:#ff2a2a; --d:3.70s; --delay:-2.4s"></i><i style="top:63%; --c:#ffe9b0; --d:2.95s; --delay:-3.7s"></i><i style="top:40%; --c:#ff2a2a; --d:2.20s; --delay:-1.0s"></i><i style="top:77%; --c:#ff2a2a; --d:3.95s; --delay:-2.3s"></i><i style="top:54%; --c:#ffe9b0; --d:3.20s; --delay:-3.6s"></i><i style="top:31%; --c:#ff2a2a; --d:2.45s; --delay:-0.9s"></i></div>
     <div class="container">
       <span class="eyebrow">Classifications</span>
@@ -107,6 +106,8 @@
         <button role="tab" aria-selected="false" aria-controls="res-2025" id="tab-2025">2025</button>
         <button role="tab" aria-selected="false" aria-controls="res-2024" id="tab-2024">2024</button>
         <button role="tab" aria-selected="false" aria-controls="res-2023" id="tab-2023">2023</button>
+        <button role="tab" aria-selected="false" aria-controls="res-2022" id="tab-2022">2022</button>
+        <button role="tab" aria-selected="false" aria-controls="res-2021" id="tab-2021">2021</button>
       </div>
       <div class="tab-panel" role="tabpanel" id="res-2026" aria-labelledby="tab-2026">
         <h2 class="panel-title">Overall classification 2026</h2>
@@ -168,6 +169,38 @@
         </div>
         <p class="notice" style="margin-top: 24px;"><span>ℹ️</span> The centenary race. It was the last year of the GTE class, replaced by LMGT3 in 2024.</p>
       </div>
+      <div class="tab-panel" role="tabpanel" id="res-2022" aria-labelledby="tab-2022" hidden>
+        <h2 class="panel-title">Overall classification 2022</h2>
+        <div class="podium">
+          <div class="step s2" style="--c: #ff2b3d"><div class="who"><b>Toyota</b><span>GR010 Hybrid #7</span><small>Conway · Kobayashi · López</small></div><div class="block"><span>2</span></div></div>
+          <div class="step s1" style="--c: #ff2b3d"><div class="who"><b>Toyota</b><span>GR010 Hybrid #8</span><small>Buemi · Hartley · Hirakawa</small></div><div class="block"><span>1</span></div></div>
+          <div class="step s3" style="--c: #34c1f0"><div class="who"><b>Glickenhaus</b><span>SCG 007 LMH #709</span><small>Briscoe · Westbrook · Mailleux</small></div><div class="block"><span>3</span></div></div>
+        </div>
+        <ol class="rest" start="4"><li style="--c: #34c1f0"><b>4th</b> Glickenhaus · SCG 007 LMH #708 <small>(Pla · Dumas · Derani)</small></li><li style="--c: #3d8bff"><b>5th</b> Jota (LMP2) · Oreca 07 #38 <small>(González · da Costa · Stevens)</small></li></ol>
+        <h3 class="panel-sub">Class winners</h3>
+        <div class="class-winners">
+          <article style="--c: #3d8bff"><span class="cl">LMP2</span><b>Jota</b><span>Oreca 07 #38 · González · da Costa · Stevens</span></article>
+          <article style="--c: #ff9f1a"><span class="cl">GTE Pro</span><b>Porsche GT Team</b><span>Porsche 911 RSR-19 #91 · Bruni · Lietz · Makowiecki</span></article>
+          <article style="--c: #2fd3a0"><span class="cl">GTE Am</span><b>TF Sport</b><span>Aston Martin Vantage AMR #33 · Keating · Chaves · Sørensen</span></article>
+        </div>
+        <p class="notice" style="margin-top: 24px;"><span>ℹ️</span> Toyota's fifth win in a row and Glickenhaus's first podium, in front of 244,200 spectators.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="res-2021" aria-labelledby="tab-2021" hidden>
+        <h2 class="panel-title">Overall classification 2021</h2>
+        <div class="podium">
+          <div class="step s2" style="--c: #ff2b3d"><div class="who"><b>Toyota</b><span>GR010 Hybrid #8</span><small>Buemi · Hartley · Nakajima</small></div><div class="block"><span>2</span></div></div>
+          <div class="step s1" style="--c: #ff2b3d"><div class="who"><b>Toyota</b><span>GR010 Hybrid #7</span><small>Conway · Kobayashi · López</small></div><div class="block"><span>1</span></div></div>
+          <div class="step s3" style="--c: #4f8dff"><div class="who"><b>Alpine</b><span>A480 #36</span><small>Lapierre · Negrão · Vaxivière</small></div><div class="block"><span>3</span></div></div>
+        </div>
+        <ol class="rest" start="4"><li style="--c: #34c1f0"><b>4th</b> Glickenhaus · SCG 007 LMH #708 <small>(Derani · Mailleux · Pla)</small></li><li style="--c: #34c1f0"><b>5th</b> Glickenhaus · SCG 007 LMH #709 <small>(Briscoe · Dumas · Westbrook)</small></li></ol>
+        <h3 class="panel-sub">Class winners</h3>
+        <div class="class-winners">
+          <article style="--c: #3d8bff"><span class="cl">LMP2</span><b>Team WRT</b><span>Oreca 07 #31 · Frijns · Habsburg · Milesi</span></article>
+          <article style="--c: #ff9f1a"><span class="cl">GTE Pro</span><b>AF Corse</b><span>Ferrari 488 GTE Evo #51 · Calado · Ledogar · Pier Guidi</span></article>
+          <article style="--c: #2fd3a0"><span class="cl">GTE Am</span><b>AF Corse</b><span>Ferrari 488 GTE Evo #83 · Nielsen · Perrodo · Rovera</span></article>
+        </div>
+        <p class="notice" style="margin-top: 24px;"><span>ℹ️</span> Raced in August because of the health crisis, in front of only about 50,000 spectators. The first race of the Hypercar era.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -198,6 +231,8 @@
         <li><a href="Lexique.html">Glossary</a></li>
         <li><a href="FondsEcran.html">Wallpapers</a></li>
         <li><a href="Archives.html">Archives</a></li>
+        <li><a href="Statistiques.html">Statistics</a></li>
+        <li><a href="Course24h.html">24 hours on one page</a></li>
         <li><a href="Credits.html">Photo credits</a></li>
       </ul>
     </div>

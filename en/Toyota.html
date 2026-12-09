@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BkAzbCKhyBD7TYai0X4QA1uoDU/lQSRa/UGTCp+AnUY=' 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BkAzbCKhyBD7TYai0X4QA1uoDU/lQSRa/UGTCp+AnUY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toyota TR010 Hybrid — Toyota Racing | 24h Le Mans</title>
   <meta name="description" content="Toyota TR010 Hybrid: The Japanese giant returned to the top in 2026: car #7 ended three years of Ferrari dominance.">
@@ -24,11 +24,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffd400%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-weight%3D%22900%22%20font-style%3D%22italic%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22%23000%22%3E24%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
   <link rel="preload" as="image" href="../assets/img/toyota-26-7.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-800.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>document.documentElement.className = "js"; try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <script src="../assets/js/main.js" defer></script>
@@ -70,6 +67,8 @@
       <li class="has-mega">
         <button aria-expanded="false">More</button>
         <div class="mega small two">
+          <a href="Statistiques.html"><span>Statistics</span></a>
+          <a href="Course24h.html"><span>24 hours on one page</span></a>
           <a href="Resultats.html"><span>Results</span></a>
           <a href="Histoire.html"><span>History</span></a>
           <a href="Pilotes.html"><span>Drivers</span></a>
@@ -91,7 +90,7 @@
 
 <main id="contenu">
   <header class="team-hero">
-    <div class="bg" style="view-transition-name: car-toyota"><img src="../assets/img/toyota-26-7.webp" alt="" data-parallax="0.25" fetchpriority="high"></div>
+    <div class="bg" style="view-transition-name: car-toyota"><img src="../assets/img/toyota-26-7.webp" srcset="../assets/img/toyota-26-7-800.webp 800w, ../assets/img/toyota-26-7.webp 1600w" sizes="100vw" alt="" data-parallax="0.25" fetchpriority="high"></div>
     <span class="number" aria-hidden="true">7</span>
     <div class="container">
       <span class="eyebrow">Hypercar team</span>
@@ -135,6 +134,8 @@
       <div data-reveal="right">
         <span class="eyebrow">Results at Le Mans</span>
         <ul class="results" style="margin-top: 18px;" data-stagger>
+          <li class="win"><span class="yr">2021</span><span class="pos">Win</span><p>The first race of the Hypercar era: the GR010 #7 (Conway, Kobayashi, López) wins ahead of #8.</p></li>
+          <li class="win"><span class="yr">2022</span><span class="pos">Win</span><p>Car #8 (Buemi, Hartley, Hirakawa) wins ahead of #7: Toyota's fifth win in a row.</p></li>
           <li><span class="yr">2023</span><span class="pos">2nd</span><p>The GR010 #8 (Buemi, Hartley, Hirakawa) finishes second behind Ferrari #51 after a 24-hour duel.</p></li>
           <li><span class="yr">2024</span><span class="pos">2nd</span><p>Car #7 falls just short of the Ferrari #50 in a rain-hit race.</p></li>
           <li><span class="yr">2025</span><span class="pos">Off the podium</span><p>A tough year: Ferrari and Porsche share the podium.</p></li>
@@ -144,19 +145,29 @@
     </div>
   </section>
 
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">1923 → 2026</span><h2>At Le Mans since 1923</h2><p class="lead">Toyota has 6 overall wins. Each coloured dot is a win.</p></div>
+      <div class="team-history" data-reveal style="--c: #ff2b3d">
+        <svg viewBox="0 0 1000 110" role="img" aria-label="At Le Mans since 1923"><line class="th-base" x1="20" x2="980" y1="60" y2="60"/><circle class="th-ed" cx="20.0" cy="60" r="2.5"/><circle class="th-ed" cx="29.3" cy="60" r="2.5"/><circle class="th-ed" cx="38.6" cy="60" r="2.5"/><circle class="th-ed" cx="48.0" cy="60" r="2.5"/><circle class="th-ed" cx="57.3" cy="60" r="2.5"/><circle class="th-ed" cx="66.6" cy="60" r="2.5"/><circle class="th-ed" cx="75.9" cy="60" r="2.5"/><circle class="th-ed" cx="85.2" cy="60" r="2.5"/><circle class="th-ed" cx="94.6" cy="60" r="2.5"/><circle class="th-ed" cx="103.9" cy="60" r="2.5"/><circle class="th-ed" cx="113.2" cy="60" r="2.5"/><circle class="th-ed" cx="122.5" cy="60" r="2.5"/><circle class="th-ed" cx="131.8" cy="60" r="2.5"/><circle class="th-ed" cx="150.5" cy="60" r="2.5"/><circle class="th-ed" cx="159.8" cy="60" r="2.5"/><circle class="th-ed" cx="169.1" cy="60" r="2.5"/><circle class="th-ed" cx="262.3" cy="60" r="2.5"/><circle class="th-ed" cx="271.7" cy="60" r="2.5"/><circle class="th-ed" cx="281.0" cy="60" r="2.5"/><circle class="th-ed" cx="290.3" cy="60" r="2.5"/><circle class="th-ed" cx="299.6" cy="60" r="2.5"/><circle class="th-ed" cx="308.9" cy="60" r="2.5"/><circle class="th-ed" cx="318.3" cy="60" r="2.5"/><circle class="th-ed" cx="327.6" cy="60" r="2.5"/><circle class="th-ed" cx="336.9" cy="60" r="2.5"/><circle class="th-ed" cx="346.2" cy="60" r="2.5"/><circle class="th-ed" cx="355.5" cy="60" r="2.5"/><circle class="th-ed" cx="364.9" cy="60" r="2.5"/><circle class="th-ed" cx="374.2" cy="60" r="2.5"/><circle class="th-ed" cx="383.5" cy="60" r="2.5"/><circle class="th-ed" cx="392.8" cy="60" r="2.5"/><circle class="th-ed" cx="402.1" cy="60" r="2.5"/><circle class="th-ed" cx="411.5" cy="60" r="2.5"/><circle class="th-ed" cx="420.8" cy="60" r="2.5"/><circle class="th-ed" cx="430.1" cy="60" r="2.5"/><circle class="th-ed" cx="439.4" cy="60" r="2.5"/><circle class="th-ed" cx="448.7" cy="60" r="2.5"/><circle class="th-ed" cx="458.1" cy="60" r="2.5"/><circle class="th-ed" cx="467.4" cy="60" r="2.5"/><circle class="th-ed" cx="476.7" cy="60" r="2.5"/><circle class="th-ed" cx="486.0" cy="60" r="2.5"/><circle class="th-ed" cx="495.3" cy="60" r="2.5"/><circle class="th-ed" cx="504.7" cy="60" r="2.5"/><circle class="th-ed" cx="514.0" cy="60" r="2.5"/><circle class="th-ed" cx="523.3" cy="60" r="2.5"/><circle class="th-ed" cx="532.6" cy="60" r="2.5"/><circle class="th-ed" cx="541.9" cy="60" r="2.5"/><circle class="th-ed" cx="551.3" cy="60" r="2.5"/><circle class="th-ed" cx="560.6" cy="60" r="2.5"/><circle class="th-ed" cx="569.9" cy="60" r="2.5"/><circle class="th-ed" cx="579.2" cy="60" r="2.5"/><circle class="th-ed" cx="588.5" cy="60" r="2.5"/><circle class="th-ed" cx="597.9" cy="60" r="2.5"/><circle class="th-ed" cx="607.2" cy="60" r="2.5"/><circle class="th-ed" cx="616.5" cy="60" r="2.5"/><circle class="th-ed" cx="625.8" cy="60" r="2.5"/><circle class="th-ed" cx="635.1" cy="60" r="2.5"/><circle class="th-ed" cx="644.5" cy="60" r="2.5"/><circle class="th-ed" cx="653.8" cy="60" r="2.5"/><circle class="th-ed" cx="663.1" cy="60" r="2.5"/><circle class="th-ed" cx="672.4" cy="60" r="2.5"/><circle class="th-ed" cx="681.7" cy="60" r="2.5"/><circle class="th-ed" cx="691.1" cy="60" r="2.5"/><circle class="th-ed" cx="700.4" cy="60" r="2.5"/><circle class="th-ed" cx="709.7" cy="60" r="2.5"/><circle class="th-ed" cx="719.0" cy="60" r="2.5"/><circle class="th-ed" cx="728.3" cy="60" r="2.5"/><circle class="th-ed" cx="737.7" cy="60" r="2.5"/><circle class="th-ed" cx="747.0" cy="60" r="2.5"/><circle class="th-ed" cx="756.3" cy="60" r="2.5"/><circle class="th-ed" cx="765.6" cy="60" r="2.5"/><circle class="th-ed" cx="775.0" cy="60" r="2.5"/><circle class="th-ed" cx="784.3" cy="60" r="2.5"/><circle class="th-ed" cx="793.6" cy="60" r="2.5"/><circle class="th-ed" cx="802.9" cy="60" r="2.5"/><circle class="th-ed" cx="812.2" cy="60" r="2.5"/><circle class="th-ed" cx="821.6" cy="60" r="2.5"/><circle class="th-ed" cx="830.9" cy="60" r="2.5"/><circle class="th-ed" cx="840.2" cy="60" r="2.5"/><circle class="th-ed" cx="849.5" cy="60" r="2.5"/><circle class="th-ed" cx="858.8" cy="60" r="2.5"/><circle class="th-ed" cx="868.2" cy="60" r="2.5"/><circle class="th-ed" cx="877.5" cy="60" r="2.5"/><circle class="th-ed" cx="886.8" cy="60" r="2.5"/><circle class="th-ed" cx="896.1" cy="60" r="2.5"/><circle class="th-ed" cx="905.4" cy="60" r="2.5"/><circle class="th-ed" cx="914.8" cy="60" r="2.5"/><circle class="th-ed" cx="924.1" cy="60" r="2.5"/><circle class="th-ed" cx="933.4" cy="60" r="2.5"/><circle class="th-ed" cx="942.7" cy="60" r="2.5"/><circle class="th-ed" cx="952.0" cy="60" r="2.5"/><circle class="th-ed" cx="961.4" cy="60" r="2.5"/><circle class="th-ed" cx="970.7" cy="60" r="2.5"/><circle class="th-ed" cx="980.0" cy="60" r="2.5"/><g class="th-win" tabindex="0"><circle cx="905.4" cy="60" r="8"/><title>2018 · Toyota TS050 Hybrid</title></g><g class="th-win" tabindex="0"><circle cx="914.8" cy="60" r="8"/><title>2019 · Toyota TS050 Hybrid</title></g><g class="th-win" tabindex="0"><circle cx="924.1" cy="60" r="8"/><title>2020 · Toyota TS050 Hybrid</title></g><g class="th-win" tabindex="0"><circle cx="933.4" cy="60" r="8"/><title>2021 · Toyota GR010 Hybrid</title></g><g class="th-win" tabindex="0"><circle cx="942.7" cy="60" r="8"/><title>2022 · Toyota GR010 Hybrid</title></g><g class="th-win" tabindex="0"><circle cx="980.0" cy="60" r="8"/><title>2026 · Toyota TR010 Hybrid</title></g><text x="85.2" y="100">1930</text><text x="178.4" y="100">1940</text><text x="271.7" y="100">1950</text><text x="364.9" y="100">1960</text><text x="458.1" y="100">1970</text><text x="551.3" y="100">1980</text><text x="644.5" y="100">1990</text><text x="737.7" y="100">2000</text><text x="830.9" y="100">2010</text><text x="924.1" y="100">2020</text></svg>
+        <p class="th-years"><b>Winning years :</b> <span title="Toyota TS050 Hybrid">2018</span> <span title="Toyota TS050 Hybrid">2019</span> <span title="Toyota TS050 Hybrid">2020</span> <span title="Toyota GR010 Hybrid">2021</span> <span title="Toyota GR010 Hybrid">2022</span> <span title="Toyota TR010 Hybrid">2026</span></p>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="container">
       <div class="section-head" data-reveal><span class="eyebrow">Gallery</span><h2>In pictures</h2></div>
       <div class="gallery" data-stagger="zoom">
-        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-26-7.webp" alt="Toyota TR010 Hybrid" loading="lazy"></button>
-        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-26-8.webp" alt="Toyota TR010 Hybrid" loading="lazy"></button>
-        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-1.webp" alt="Toyota TR010 Hybrid" loading="lazy"></button>
-        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-2.webp" alt="Toyota TR010 Hybrid" loading="lazy"></button>
+        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-26-7.webp" srcset="../assets/img/toyota-26-7-800.webp 800w, ../assets/img/toyota-26-7.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Toyota TR010 Hybrid" loading="lazy"></button>
+        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-26-8.webp" srcset="../assets/img/toyota-26-8-800.webp 800w, ../assets/img/toyota-26-8.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Toyota TR010 Hybrid" loading="lazy"></button>
+        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-1.webp" srcset="../assets/img/toyota-1-800.webp 800w, ../assets/img/toyota-1.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Toyota TR010 Hybrid" loading="lazy"></button>
+        <button aria-label="Enlarge photo"><img src="../assets/img/toyota-2.webp" srcset="../assets/img/toyota-2-800.webp 800w, ../assets/img/toyota-2.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Toyota TR010 Hybrid" loading="lazy"></button>
         <button aria-label="Enlarge photo"><img src="../assets/img/toyota-3.webp" alt="Toyota TR010 Hybrid" loading="lazy"></button>
       </div>
     </div>
   </section>
-  <dialog class="lightbox"><button aria-label="Close">✕</button><img src="" alt=""></dialog>
+  <dialog class="lightbox"><button class="lb-close" aria-label="Close">✕</button><button class="lb-prev" aria-label="←">‹</button><img src="" alt=""><button class="lb-next" aria-label="→">›</button><span class="lb-count"></span></dialog>
 
   <section style="padding-top: 20px;">
     <div class="container team-nav" data-stagger>
@@ -192,6 +203,8 @@
         <li><a href="Lexique.html">Glossary</a></li>
         <li><a href="FondsEcran.html">Wallpapers</a></li>
         <li><a href="Archives.html">Archives</a></li>
+        <li><a href="Statistiques.html">Statistics</a></li>
+        <li><a href="Course24h.html">24 hours on one page</a></li>
         <li><a href="Credits.html">Photo credits</a></li>
       </ul>
     </div>

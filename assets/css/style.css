@@ -1,3 +1,15 @@
+/* Polices hébergées sur le site (Barlow Condensed et Inter, licence SIL Open Font License) */
+@font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 800; font-display: swap; src: url("../fonts/barlow-condensed-800i-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 800; font-display: swap; src: url("../fonts/barlow-condensed-800i.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-600-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-700-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/barlow-condensed-800-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/barlow-condensed-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/inter-400-800-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/inter-400-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* =========================================================
    24h du Mans — Hypercars
    Feuille de style commune à toutes les pages.
@@ -1032,3 +1044,111 @@ body { transition: background-color .4s, color .4s; }
 .credits b { font-size: .88rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .credits span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .credits a { color: var(--accent); }
+
+/* =========================================================
+   Statistiques, historique, profil de vitesse, 24 heures (décembre 2026)
+   Palette catégorielle validée (8 couleurs, ordre fixe)
+   ========================================================= */
+:root { --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; --seq: #338ced; }
+[data-theme="light"] { --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647; --seq: #257de0; }
+.small { font-size: .85rem; }
+
+.chart { position: relative; padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.plot { position: relative; }
+.gl { stroke: var(--line); stroke-width: 1; }
+.ax { fill: var(--muted); font: 600 13px var(--font-body); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.lg { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 600 .85rem var(--font-body); cursor: pointer; transition: opacity .25s, border-color .25s; }
+.lg i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.lg[aria-pressed="false"] { opacity: .45; }
+.lg[aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.switch .lg.on { background: var(--accent); color: #000; border-color: var(--accent); }
+.series .ln { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--ease), opacity .3s; }
+.chart.in .series .ln, .no-js .series .ln { stroke-dashoffset: 0; }
+.series.off { opacity: 0; pointer-events: none; }
+.series .dl { fill: var(--text); font: 700 13px var(--font-body); }
+.xh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+.hit { fill: transparent; cursor: crosshair; }
+.tip { position: absolute; z-index: 5; min-width: 150px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font-size: .82rem; pointer-events: none; }
+.tip b { display: block; font: 800 1.1rem var(--font-display); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.tip .r i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); display: inline-block; margin-right: 6px; }
+.vbar { fill: var(--seq); transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 1.2s var(--ease), opacity .2s; cursor: pointer; }
+.chart.in .vbar, .no-js .vbar { transform: none; }
+.vbar:hover, .vbar.hl { opacity: .7; }
+.mode .vbar { transition-delay: 0s; }
+.note line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.note text { fill: var(--muted); font: 600 11px var(--font-body); }
+.data-table { margin-top: 14px; }
+.data-table summary { cursor: pointer; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.data-table .table-wrap { margin-top: 10px; max-height: 360px; overflow: auto; }
+.data-table .cmp-table { min-width: 0; font-size: .85rem; }
+.data-table .cmp-table th, .data-table .cmp-table td { padding: 6px 10px; }
+
+.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 640px; font-size: .85rem; }
+.heat th { color: var(--muted); font-weight: 600; padding: 4px 6px; text-align: center; }
+.heat tbody th { text-align: right; color: var(--text); white-space: nowrap; }
+.heat td { height: 34px; text-align: center; border-radius: 4px; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--seq) calc(var(--a) * 100%), var(--surface-2)); }
+
+.nat { display: grid; gap: 6px; }
+.nb { display: grid; grid-template-columns: 210px 1fr 40px; align-items: center; gap: 12px; }
+.nb .nn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nbar { height: 12px; border-radius: 0 4px 4px 0; background: var(--surface-2); overflow: hidden; }
+.nbar i { display: block; height: 100%; width: var(--w); background: var(--seq); border-radius: 0 4px 4px 0; transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i) * 40ms); }
+.chart.in .nbar i, .no-js .nbar i { transform: none; }
+.nb b { text-align: right; }
+@media (max-width: 600px) { .nb { grid-template-columns: 120px 1fr 32px; } .nb .nn .cc { display: none; } }
+
+/* Historique d'une écurie depuis 1923 */
+.team-history { padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.team-history svg { width: 100%; height: auto; overflow: visible; }
+.th-base { stroke: var(--line); stroke-width: 2; }
+.th-ed { fill: var(--muted); opacity: .45; }
+.th-win circle { fill: var(--c); stroke: var(--surface); stroke-width: 2; transition: r .2s; cursor: help; }
+.th-win:hover circle, .th-win:focus circle { r: 11; }
+.team-history text { fill: var(--muted); font: 600 13px var(--font-body); text-anchor: middle; }
+.th-years { margin: 10px 0 0; color: var(--muted); }
+.th-years span { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--surface-2)); color: var(--text); font-weight: 700; font-size: .85rem; }
+
+/* Profil de vitesse (page Circuit) */
+.speed-profile { margin-top: 10px; }
+.speed-profile svg { width: 100%; height: 90px; display: block; }
+.sp-area { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+.sp-line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sp-cursor { stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sp-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; }
+
+/* Galerie : navigation */
+.lightbox .lb-prev, .lightbox .lb-next { position: fixed; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+.lightbox .lb-prev { left: 16px; } .lightbox .lb-next { right: 16px; }
+.lightbox .lb-close { position: absolute; top: -48px; right: 0; }
+.lb-count { position: absolute; left: 0; bottom: -34px; color: #fff; font-size: .85rem; opacity: .8; }
+
+/* ---------- 24 heures en une page ---------- */
+.day-page { --sky1: #4aa3ff; --sky2: #bfe3ff; --night: 0; position: relative; }
+.sky { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--sky1), var(--sky2)); transition: background .4s; }
+.stars { position: absolute; inset: 0 0 40% 0; opacity: var(--night); background-image: radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 45%, #fff, transparent), radial-gradient(1px 1px at 45% 75%, #fff, transparent), radial-gradient(1px 1px at 20% 85%, #fff, transparent), radial-gradient(1.5px 1.5px at 92% 70%, #fff, transparent); background-size: 360px 260px; }
+.sun, .moon { position: absolute; width: 90px; height: 90px; border-radius: 50%; left: var(--x, 50%); top: var(--y, 20%); translate: -50% -50%; }
+.sun { background: radial-gradient(circle, #fff6c8, #ffc23a 60%, transparent 72%); box-shadow: 0 0 80px 30px rgba(255, 190, 60, .45); opacity: calc(1 - var(--night)); }
+.moon { width: 60px; height: 60px; left: var(--mx, 70%); top: var(--my, 20%); background: radial-gradient(circle at 35% 35%, #fff, #cfd6e6 60%); box-shadow: 0 0 40px 8px rgba(220, 230, 255, .35); opacity: var(--night); }
+.horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, calc(.35 + var(--night) * .5))); }
+.road { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .5) 0 40px, transparent 40px 90px) 0 74px / 100% 4px no-repeat, #16181f; }
+.day-car { position: absolute; bottom: 18px; left: var(--carx, 10%); width: min(420px, 60vw); height: auto; transition: left .2s linear; }
+.beam { position: absolute; bottom: 34px; left: calc(var(--carx, 10%) - min(260px, 36vw)); width: min(280px, 38vw); height: 60px; background: linear-gradient(270deg, rgba(255, 245, 200, .55), transparent); clip-path: polygon(100% 40%, 0 0, 0 100%, 100% 60%); opacity: var(--night); filter: blur(4px); }
+.clock { position: absolute; right: 24px; bottom: 140px; padding: 10px 16px; border-radius: 14px; background: rgba(0, 0, 0, .45); backdrop-filter: blur(6px); color: #fff; text-align: right; }
+.clock-time { display: block; font: 800 2.4rem var(--font-display); line-height: 1; font-variant-numeric: tabular-nums; }
+.clock-day { opacity: .8; }
+.day-intro { min-height: 90svh; display: grid; align-items: center; padding-top: var(--nav-h); color: #fff; text-shadow: 0 2px 20px rgba(0, 0, 0, .35); }
+.day-intro h1 { font-size: clamp(3.4rem, 10vw, 8rem); line-height: .9; }
+.day-intro .lead { color: #fff; }
+.scroll-hint { margin-top: 30px; font-weight: 700; animation: cue 1.8s var(--ease) infinite; }
+.day-steps { list-style: none; margin: 0; padding: 0; }
+.day-step { min-height: 85svh; display: grid; align-items: center; }
+.day-card { max-width: 520px; padding: 28px; border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.day-step:nth-child(even) .day-card { margin-left: auto; }
+.day-h { font: 800 2.6rem var(--font-display); color: var(--accent); }
+.day-card h2 { font-size: 2rem; margin: 4px 0 10px; }
+.day-card p { margin: 0; color: var(--text-2); }
+.day-end { padding-bottom: 200px; }
+@media (prefers-reduced-motion: reduce) { .sky { transition: none; } .day-car { transition: none; } }
