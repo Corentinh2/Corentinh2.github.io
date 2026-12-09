@@ -1162,7 +1162,7 @@ ${pageHero(c, P, { img: "histo-ford", opacity: "opacity:.4" })}
         <button class="btn ghost w-reset">${P.reset}</button>
         <span class="w-count" aria-live="polite" data-tpl="${esc(P.count(999))}" data-tpl1="${esc(P.count(1))}">${P.count(winners.length)}</span>
       </div>
-      <div class="table-wrap" data-reveal>
+      <div class="table-wrap">
         <table class="cmp-table w-table">
           <thead><tr>${P.cols.map(h => `<th>${h}</th>`).join("")}</tr></thead>
           <tbody>

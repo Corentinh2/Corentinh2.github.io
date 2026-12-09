@@ -69,13 +69,16 @@
   const counters = new WeakSet();
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+      // Un élément apparaît quand 15 % de sa hauteur est visible… ou, s'il est très haut
+      // (un long tableau), quand il occupe déjà un quart de l'écran.
+      const enough = entry.intersectionRatio >= .15 || entry.intersectionRect.height >= innerHeight * .25;
+      if (!entry.isIntersecting || !enough) return;
       entry.target.classList.add("in");
       $$("[data-count]", entry.target).concat(entry.target.matches("[data-count]") ? [entry.target] : [])
         .forEach(countUp);
       io.unobserve(entry.target);
     });
-  }, { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: [0, .05, .1, .15], rootMargin: "0px 0px -8% 0px" });
   $$("[data-reveal], [data-count], .spec").forEach(el => io.observe(el));
 
   /* ---------- Compteurs animés ---------- */
