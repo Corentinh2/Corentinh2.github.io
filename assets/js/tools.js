@@ -64,4 +64,54 @@
       none.hidden = shown > 0;
     });
   }
+
+  /* ---------- Tous les vainqueurs : recherche et filtres ---------- */
+  const wTable = document.querySelector(".w-table");
+  if (wTable) {
+    const rows = [...wTable.querySelectorAll("tbody tr")];
+    const q = document.querySelector(".w-search"), mk = document.querySelector(".w-make");
+    const co = document.querySelector(".w-country"), de = document.querySelector(".w-decade");
+    const count = document.querySelector(".w-count"), none = document.querySelector(".w-none");
+    const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const apply = () => {
+      const text = norm(q.value.trim());
+      let n = 0;
+      rows.forEach(r => {
+        const ok = (!text || norm(r.textContent).includes(text)) && (!mk.value || r.dataset.make === mk.value)
+          && (!co.value || r.dataset.cc.split(" ").includes(co.value)) && (!de.value || r.dataset.decade === de.value);
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      count.textContent = (n === 1 ? count.dataset.tpl1 : count.dataset.tpl).replace(/\d+/, n);
+      none.hidden = n > 0;
+    };
+    [q, mk, co, de].forEach(el => el.addEventListener("input", apply));
+    document.querySelector(".w-reset").addEventListener("click", () => { q.value = mk.value = co.value = de.value = ""; apply(); });
+    // Un clic sur un pilote filtre le tableau sur son nom
+    document.querySelectorAll(".drv").forEach(b => b.addEventListener("click", () => {
+      q.value = b.dataset.name; mk.value = co.value = de.value = ""; apply();
+      wTable.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
+  /* ---------- Histoire : un an, un vainqueur ---------- */
+  const pk = document.querySelector(".picker");
+  if (pk) {
+    const { rows, laps } = JSON.parse(document.getElementById("picker-data").textContent);
+    const range = pk.querySelector(".pk-range"), card = pk.querySelector(".pk-card");
+    const set = (sel, v) => { pk.querySelector(sel).textContent = v; };
+    const show = i => {
+      i = Math.max(0, Math.min(rows.length - 1, i));
+      range.value = i;
+      const [y, make, car, lp, km, kmh, drivers] = rows[i];
+      set(".pk-year", y); set(".pk-make", make); set(".pk-car", car);
+      set(".pk-drivers", drivers.map(([n, cc]) => `${n} (${cc})`).join(" · "));
+      set(".pk-dist", `${lp} ${laps} · ${km} km · ${kmh} km/h`);
+      card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
+    };
+    range.addEventListener("input", () => show(+range.value));
+    pk.querySelector(".pk-prev").addEventListener("click", () => show(+range.value - 1));
+    pk.querySelector(".pk-next").addEventListener("click", () => show(+range.value + 1));
+    show(+range.value);
+  }
 })();

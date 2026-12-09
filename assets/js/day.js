@@ -33,7 +33,19 @@
   if (canvas && window.LM_CARS) {
     const ctx = canvas.getContext("2d");
     ctx.scale(2, 2);
-    (document.fonts?.ready || Promise.resolve()).then(() => { ctx.clearRect(0, 0, 420, 130); window.LM_CARS.draw(ctx, "toyota", "7"); });
+    // La voiture est dessinée tournée vers la gauche : on la dessine en miroir pour qu'elle
+    // roule vers la droite, puis on repose le numéro à l'endroit (sinon il serait inversé).
+    (document.fonts?.ready || Promise.resolve()).then(() => {
+      ctx.clearRect(0, 0, 420, 130);
+      ctx.save(); ctx.translate(420, 0); ctx.scale(-1, 1);
+      window.LM_CARS.draw(ctx, "toyota", "");
+      ctx.restore();
+      const [rx, ry] = window.LM_CARS.shapes("toyota").roundel;
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(420 - rx, ry, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#d0021b"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = 'italic 800 15px "Barlow Condensed", "Arial Narrow", sans-serif';
+      ctx.fillText("7", 420 - rx, ry + 1);
+    });
   }
 
   let ticking = false;
@@ -70,7 +82,7 @@
       page.style.setProperty("--mx", `${10 + moonF * 80}%`);
       page.style.setProperty("--my", `${65 - Math.sin(moonF * Math.PI) * 45}%`);
     }
-    page.style.setProperty("--carx", `${8 + p * 60}%`);
+    page.style.setProperty("--carx", `${4 + p * 52}%`);
     const hh = Math.floor(h), mm = Math.floor((h - hh) * 60 / 5) * 5;
     clock.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
     dayLbl.textContent = (elapsed < 8 ? (fr ? "samedi" : "Saturday") : (fr ? "dimanche" : "Sunday")) + ` · ${fr ? "course" : "race"} ${Math.floor(elapsed)}h${String(Math.floor((elapsed % 1) * 60)).padStart(2, "0")}`;

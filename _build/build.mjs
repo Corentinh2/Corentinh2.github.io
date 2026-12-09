@@ -8,13 +8,15 @@ import { createHash } from "node:crypto";
 import { teams, archivesExtra, board, SITE_URL, RACE_2027, GOATCOUNTER, historyImages, crewImages, driverImages, classImages, results, teamMake } from "./data.mjs";
 import { winners } from "./history.mjs";
 import frS from "./i18n/fr-stats.mjs";
+import frM from "./i18n/fr-more.mjs";
+import enM from "./i18n/en-more.mjs";
 import enS from "./i18n/en-stats.mjs";
 import frBase from "./i18n/fr.mjs";
 import enBase from "./i18n/en.mjs";
 import frX from "./i18n/fr-extra.mjs";
 import enX from "./i18n/en-extra.mjs";
-const fr = { ...frBase, x: frX, z: frS };
-const en = { ...enBase, x: enX, z: enS };
+const fr = { ...frBase, x: frX, z: frS, w: frM };
+const en = { ...enBase, x: enX, z: enS, w: enM };
 const credits = JSON.parse(readFileSync(new URL("./credits.json", import.meta.url), "utf8"));
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -119,7 +121,7 @@ function nav(c) {
   const cur = f => (f === file ? ' aria-current="page"' : "");
   const links = teams.map(t => `          <a href="${B}${t.file}" style="--c: ${t.color}"${cur(t.file)}><i class="dot"></i><span>${t.name}<small>${T.teams[t.slug] && t.car}${t.archive ? " · " + T.ui.archive : !t.grid ? " · " + T.ui.absent26 : ""}</small></span></a>`).join("\n");
   const X = T.x.nav;
-  const more = [["Statistiques.html", T.z.nav.stats], ["Course24h.html", T.z.nav.day], ["Resultats.html", X.results], ["Histoire.html", T.ui.history], ["Pilotes.html", T.ui.drivers], ["Venir.html", X.visit], ["Comparateur.html", T.ui.compare], ["Strategie.html", X.strategy], ["Quiz.html", T.ui.quiz], ["Jeu.html", X.game], ["Lexique.html", X.glossary], ["FondsEcran.html", X.wallpapers], ["Archives.html", T.ui.archives], ["Credits.html", X.credits]];
+  const more = [["Vainqueurs.html", T.w.nav.winners], ["Statistiques.html", T.z.nav.stats], ["Categories.html", T.w.nav.classes], ["Course24h.html", T.z.nav.day], ["Resultats.html", X.results], ["Histoire.html", T.ui.history], ["Pilotes.html", T.ui.drivers], ["Venir.html", X.visit], ["Comparateur.html", T.ui.compare], ["Strategie.html", X.strategy], ["Quiz.html", T.ui.quiz], ["Jeu.html", X.game], ["Lexique.html", X.glossary], ["FondsEcran.html", X.wallpapers], ["Archives.html", T.ui.archives], ["Credits.html", X.credits]];
   const special = ["404.html", "offline.html"].includes(file);
   const otherHref = special ? "/en/" : isEn ? "../" + file : "en/" + file;
   return `
@@ -184,7 +186,9 @@ function footer(c) {
         <li><a href="${B}Lexique.html">${T.x.nav.glossary}</a></li>
         <li><a href="${B}FondsEcran.html">${T.x.nav.wallpapers}</a></li>
         <li><a href="${B}Archives.html">${T.ui.archives}</a></li>
+        <li><a href="${B}Vainqueurs.html">${T.w.nav.winners}</a></li>
         <li><a href="${B}Statistiques.html">${T.z.nav.stats}</a></li>
+        <li><a href="${B}Categories.html">${T.w.nav.classes}</a></li>
         <li><a href="${B}Course24h.html">${T.z.nav.day}</a></li>
         <li><a href="${B}Credits.html">${T.x.nav.credits}</a></li>
       </ul>
@@ -388,7 +392,7 @@ ${P.news.map(([i, h, p]) => `        <article><span class="ico">${i}</span><h3>$
         <h2>${P.exploreTitle}</h2>
       </div>
       <div class="explore" data-stagger>
-${[...T.z.explore, ...P.explore, ...T.x.explore].map(([f, i, h, p]) => `        <a href="${f}"><span class="ico">${i}</span><h3>${h}</h3><p>${p}</p><span class="go">→</span></a>`).join("\n")}
+${[...T.z.explore, ...T.w.explore, ...P.explore, ...T.x.explore].map(([f, i, h, p]) => `        <a href="${f}"><span class="ico">${i}</span><h3>${h}</h3><p>${p}</p><span class="go">→</span></a>`).join("\n")}
       </div>
     </div>
   </section>
@@ -666,11 +670,13 @@ ${footer(c)}`);
 function buildHistory(T) {
   const c = ctx(T, "Histoire.html");
   const P = T.history;
-  write(`${c.isEn ? "en/" : ""}Histoire.html`, `${head(c, { title: P.title, desc: P.desc })}
+  write(`${c.isEn ? "en/" : ""}Histoire.html`, `${head(c, { title: P.title, desc: P.desc, scripts: ["tools"] })}
 ${nav(c)}
 
 <main id="contenu">
 ${pageHero(c, P, { img: "centenaire", opacity: "opacity:.35" })}
+
+  ${yearPicker(c)}
 
   <section style="padding-top: 30px;">
     <div class="container">
@@ -756,7 +762,11 @@ ${footer(c)}`);
 function buildQuiz(T) {
   const c = ctx(T, "Quiz.html");
   const P = T.quizPage;
-  const data = { q: P.questions, t: { next: P.next, results: P.results, restart: P.restart, question: P.question, good: P.good, bad: P.bad, verdicts: P.verdicts, scoreTitle: P.scoreTitle } };
+  const W = T.w.quiz;
+  const data = { hist: winners.map(w => [w[0], w[1], w[2], w[6].map(d => d[0]), w[6].map(d => T.z.countries[natOf(d[1])] || d[1])]),
+    tpl: { winner: W.tWinner("{y}"), year: W.tYear("{m}", "{d}"), count: W.tCount("{m}"), country: W.tCountry("{d}", "{y}"),
+      wWinner: W.wWinner("{y}", "{m}", "{car}"), wYear: W.wYear("{y}", "{car}"), wCount: W.wCount("{m}", "{n}", "{years}"), wCountry: W.wCountry("{d}", "{c}") },
+    q: P.questions, t: { next: P.next, results: P.results, restart: P.restart, question: P.question, good: P.good, bad: P.bad, verdicts: P.verdicts, scoreTitle: P.scoreTitle } };
   write(`${c.isEn ? "en/" : ""}Quiz.html`, `${head(c, { title: P.title, desc: P.desc, scripts: ["quiz"] })}
 ${nav(c)}
 
@@ -769,6 +779,7 @@ ${pageHero(c, P)}
         <div class="quiz-start">
           <span class="quiz-big">12</span>
           <p class="lead" style="margin-inline: auto;">${P.lead}</p>
+          <div class="quiz-levels" role="group" aria-label="${T.w.quiz.level}">${T.w.quiz.levels.map(([k, l, d], i) => `<button class="quiz-level${i ? "" : " on"}" data-level="${k}" aria-pressed="${!i}"><b>${l}</b><small>${d}</small></button>`).join("")}</div>
           <button class="btn quiz-go">${P.start} <span class="arrow">→</span></button>
         </div>
         <div class="quiz-body" hidden>
@@ -1122,6 +1133,113 @@ function teamHistory(c, t) {
   </section>`;
 }
 
+/* ---------- Tous les vainqueurs, frise « un an, un vainqueur », LMP2 / LMGT3 ---------- */
+const driverCell = d => `<button class="drv" data-name="${esc(d[0])}">${esc(d[0])}</button> <i class="cc">${natOf(d[1])}</i>`;
+
+function buildWinners(T) {
+  const c = ctx(T, "Vainqueurs.html");
+  const P = T.w.winners;
+  const makes = [...new Set(winners.map(w => w[1]))].sort((a, b) => a.localeCompare(b));
+  const countries = [...new Set(winners.flatMap(w => w[6].map(d => natOf(d[1]))))].sort((a, b) => (T.z.countries[a] || a).localeCompare(T.z.countries[b] || b, T.lang));
+  const decades = [...new Set(winners.map(w => Math.floor(w[0] / 10) * 10))];
+  // Pilotes avec au moins 3 victoires
+  const tally = {};
+  winners.forEach(w => w[6].forEach(d => { (tally[d[0]] = tally[d[0]] || { cc: natOf(d[1]), years: [] }).years.push(w[0]); }));
+  const top = Object.entries(tally).filter(([, v]) => v.years.length >= 3).sort((a, b) => b[1].years.length - a[1].years.length || a[1].years[0] - b[1].years[0]);
+  write(`${c.isEn ? "en/" : ""}Vainqueurs.html`, `${head(c, { title: P.title, desc: P.desc, scripts: ["tools"] })}
+${nav(c)}
+
+<main id="contenu">
+${pageHero(c, P, { img: "histo-ford", opacity: "opacity:.4" })}
+
+  <section style="padding-top: 20px;">
+    <div class="container">
+      <div class="w-filters" data-reveal>
+        <input type="search" class="w-search" placeholder="${P.search}" aria-label="${P.search}">
+        <select class="w-make" aria-label="${P.allMakes}"><option value="">${P.allMakes}</option>${makes.map(m => `<option>${esc(m)}</option>`).join("")}</select>
+        <select class="w-country" aria-label="${P.allCountries}"><option value="">${P.allCountries}</option>${countries.map(cc => `<option value="${cc}">${T.z.countries[cc] || cc}</option>`).join("")}</select>
+        <select class="w-decade" aria-label="${P.allDecades}"><option value="">${P.allDecades}</option>${decades.map(d => `<option value="${d}">${d}s</option>`).join("")}</select>
+        <button class="btn ghost w-reset">${P.reset}</button>
+        <span class="w-count" aria-live="polite" data-tpl="${esc(P.count(999))}" data-tpl1="${esc(P.count(1))}">${P.count(winners.length)}</span>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table class="cmp-table w-table">
+          <thead><tr>${P.cols.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>
+${winners.map(w => `            <tr data-make="${esc(w[1])}" data-cc="${w[6].map(d => natOf(d[1])).join(" ")}" data-decade="${Math.floor(w[0] / 10) * 10}"><td><b>${w[0]}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td class="drivers-cell">${w[6].map(driverCell).join("<br>")}</td><td>${w[3]}</td><td>${nfmt(T, w[4])} km</td></tr>`).join("\n")}
+          </tbody>
+        </table>
+        <p class="w-none muted" hidden>${P.none}</p>
+      </div>
+      <p class="muted small">${P.note}</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">🏆</span><h2>${P.topTitle}</h2><p class="lead">${P.topLead}</p></div>
+      <div class="top-drivers" data-stagger>
+${top.map(([n, v], i) => `        <article><span class="rank">${i + 1}</span><div><button class="drv" data-name="${esc(n)}">${esc(n)}</button> <i class="cc">${v.cc}</i><small>${v.years.join(" · ")}</small></div><b>${v.years.length}</b></article>`).join("\n")}
+      </div>
+    </div>
+  </section>
+</main>
+${footer(c)}`);
+}
+
+function yearPicker(c) {
+  const T = c.T, P = T.w.picker;
+  const data = winners.map(w => [w[0], w[1], w[2], w[3], nfmt(T, w[4]), nfmt(T, w[5], 1), w[6].map(d => [d[0], natOf(d[1])])]);
+  return `<section style="padding-top: 20px;">
+    <div class="container">
+      <div class="picker" data-reveal>
+        <div class="section-head" style="margin-bottom: 18px;"><span class="eyebrow">${P.eyebrow}</span><h2>${P.title}</h2><p class="lead">${P.lead}</p></div>
+        <div class="picker-row">
+          <button class="pk-prev" aria-label="${P.prev}">‹</button>
+          <input type="range" class="pk-range" min="0" max="${data.length - 1}" value="${data.length - 1}" aria-label="${P.title}">
+          <button class="pk-next" aria-label="${P.next}">›</button>
+        </div>
+        <div class="pk-card" aria-live="polite"><span class="pk-year"></span><div><b class="pk-make"></b><span class="pk-car"></span><span class="pk-drivers"></span><small class="pk-dist"></small></div></div>
+      </div>
+      <script type="application/json" id="picker-data">${json({ rows: data, laps: P.laps })}</script>
+    </div>
+  </section>`;
+}
+
+function buildClasses(T) {
+  const c = ctx(T, "Categories.html");
+  const P = T.w.classes;
+  const rows = Object.keys(results).sort((a, b) => b - a).flatMap(y => results[y].classes.map(cl => [y, ...cl]));
+  const card = ([n, sub, p], img, col) => `<article class="cat-card" data-reveal style="--c: ${col}"><div class="cat-img"><img src="${c.A}assets/img/${img}.webp" alt="${n}" loading="lazy"></div><div class="cat-body"><span class="eyebrow">${sub}</span><h2>${n}</h2><p>${p}</p></div></article>`;
+  write(`${c.isEn ? "en/" : ""}Categories.html`, `${head(c, { title: P.title, desc: P.desc })}
+${nav(c)}
+
+<main id="contenu">
+${pageHero(c, P, { img: "lmgt3", opacity: "opacity:.45" })}
+
+  <section style="padding-top: 20px;">
+    <div class="container cat-grid">
+      ${card(P.lmp2, "lmp2", "#3d8bff")}
+      ${card(P.gt, "lmgt3-b", "#ff9f1a")}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">2021 → 2026</span><h2>${P.winnersTitle}</h2></div>
+      <div class="table-wrap" data-reveal>
+        <table class="cmp-table">
+          <thead><tr>${P.cols.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(([y, cl, col, team, car]) => `<tr><td><b>${y}</b></td><td><span class="cl-pill" style="--c: ${col}">${cl}</span></td><td>${esc(team)}</td><td>${esc(num(c, car))}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin-top: 14px;">${P.gteNote}</p>
+    </div>
+  </section>
+</main>
+${footer(c)}`);
+}
+
 function buildStats(T) {
   const c = ctx(T, "Statistiques.html");
   const P = T.z.stats;
@@ -1256,7 +1374,7 @@ ${nav(c)}
 
 <main id="contenu" class="day-page">
   <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="moon"></div><div class="horizon"></div>
-    <div class="road"><canvas class="day-car" width="840" height="260"></canvas><div class="beam"></div></div>
+    <div class="road"><div class="car-wrap"><canvas class="day-car" width="840" height="260"></canvas><div class="beam"></div></div></div>
     <div class="clock"><span class="clock-time">16:00</span><small class="clock-day"></small></div>
   </div>
   <header class="day-intro">
@@ -1309,6 +1427,8 @@ for (const T of [fr, en]) {
   buildWallpapers(T);
   buildCredits(T);
   buildStats(T);
+  buildWinners(T);
+  buildClasses(T);
   buildDay(T);
   buildIndex(T);
   teams.forEach((t, i) => buildTeam(T, t, i));

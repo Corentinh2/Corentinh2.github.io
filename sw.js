@@ -1,6 +1,6 @@
 /* Service worker : permet de consulter le site hors connexion.
    Fichier généré par _build/build.mjs — ne pas modifier directement. */
-const VERSION = "28c3a48e80";
+const VERSION = "883bbfd68f";
 const CACHE = `lemans-${VERSION}`;
 const PRECACHE = [
   "/",
@@ -13,6 +13,8 @@ const PRECACHE = [
   "/FondsEcran.html",
   "/Credits.html",
   "/Statistiques.html",
+  "/Vainqueurs.html",
+  "/Categories.html",
   "/Course24h.html",
   "/index.html",
   "/Toyota.html",
@@ -41,6 +43,8 @@ const PRECACHE = [
   "/en/FondsEcran.html",
   "/en/Credits.html",
   "/en/Statistiques.html",
+  "/en/Vainqueurs.html",
+  "/en/Categories.html",
   "/en/Course24h.html",
   "/en/index.html",
   "/en/Toyota.html",
